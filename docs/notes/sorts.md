@@ -24,7 +24,12 @@ icon: order
 | Merge | `MergeSort[T]` | O(n log n) | stable | |
 | Quick | `QuickSort[T]` | O(n log n) | unstable | reused inside bucket sort |
 | Counting | `CountingSort[T]` | O(n+k) | stable | supports negatives (indexed by min offset) |
-| Bucket | `BucketSort[T]` | O(n+k) | stable | quick sort inside buckets |
+| Bucket | `BucketSort[T]` | O(n+k) | unstable | quick sort inside buckets |
+
+Two notes on the table above:
+
+- **Stability is a theoretical property here.** Every sort in this package takes integer / `constraints.Ordered` elements, so equal elements are indistinguishable and the stability column cannot be observed from sorted output; it records each algorithm's usual guarantee.
+- **Quick sort worst case.** `partition` always picks the **last** element as pivot (Lomuto), with no randomization and no median-of-three, so already-sorted or all-equal input degrades to O(n²) time and O(n) recursion depth.
 
 ## Historical pitfalls (fixed, regression cases live in tests)
 
