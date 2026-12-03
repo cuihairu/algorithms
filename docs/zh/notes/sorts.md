@@ -29,6 +29,7 @@ icon: order
 ## 历史坑位（已修复，回归用例在测试里）
 
 - **桶排序**：桶序号要用「桶宽」整除而不是「桶数」，否则全负输入（如 `[-10..0]`）时下标越界 panic；末尾回拷必须扫满 `nBuckets` 个桶（`[0,100]` 这类稀疏输入会丢元素）。
+- **桶排序（全值域）**：输入覆盖类型全值域时 `max-min` 在 T 上回绕为负（如 `int64{MaxInt64,0,MinInt64}`、`int8{127,0,-128}`），`bucketSize` 归 0 触发整除零 panic；跨度达到 `maxBucketRange` 及以上还会分配无界桶数组。已用 `uint64` 跨度守卫修复，超阈值退化为稳定比较排序（回归用例 `TestBucketSortFullRange` / `TestBucketSortLargeSpan` / `TestBucketSortRangeThresholds`）。
 - **计数排序**：计数数组必须按 `min` 偏移下标，否则负数直接越界（此 bug 曾被桶排序的 panic 掩盖）。
 
 ## 测试状态

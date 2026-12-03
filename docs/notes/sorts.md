@@ -29,6 +29,7 @@ icon: order
 ## Historical pitfalls (fixed, regression cases live in tests)
 
 - **Bucket sort**: the bucket index must be divided by the **bucket width**, not the **bucket count**, otherwise all-negative input (e.g. `[-10..0]`) panics on an out-of-range index; the final copy-back must scan all `nBuckets` buckets (sparse input like `[0,100]` drops elements).
+- **Bucket sort (full range)**: `max-min` wraps to a negative value when the input covers the whole type range (e.g. `int64{MaxInt64,0,MinInt64}`, `int8{127,0,-128}`), which drove `bucketSize` to 0 and panicked on an integer divide by zero; spans at or beyond `maxBucketRange` would also allocate an unbounded bucket array. Fixed with a `uint64` span guard that falls back to a stable comparison sort (`TestBucketSortFullRange` / `TestBucketSortLargeSpan` / `TestBucketSortRangeThresholds`).
 - **Counting sort**: the count array must be indexed with a `min` offset, otherwise negative numbers go out of bounds directly (this bug was masked by the bucket sort panic).
 
 ## Test status
