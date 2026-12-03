@@ -50,5 +50,5 @@ func (this *LinkedListStack) Flush() {
 	this.size = 0
 }
 
-// 编译期断言:LinkedListStack 实现 Stack 接口
+// Compile-time assertion: LinkedListStack implements the Stack interface.
 var _ Stack = (*LinkedListStack)(nil)

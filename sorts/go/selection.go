@@ -3,8 +3,8 @@ package sorts
 import "golang.org/x/exp/constraints"
 
 /*
-选择排序
-@param arr 数组
+Selection sort
+@param arr the array to sort
 */
 func SelectionSort[T constraints.Ordered](arr []T) {
 	n := len(arr)
@@ -18,7 +18,7 @@ func SelectionSort[T constraints.Ordered](arr []T) {
 				minIndex = j
 			}
 		}
-		// 交换
+		// swap
 		arr[i], arr[minIndex] = arr[minIndex], arr[i]
 	}
 }

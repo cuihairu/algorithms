@@ -7,26 +7,27 @@ import (
 )
 
 func TestQuickSort(t *testing.T) {
-	t.Log("快速排序")
+	t.Log("test quick sort")
 	arr := []int{10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0}
-	t.Logf("排序之前:%+v", arr)
+	t.Logf("before sort: %+v", arr)
 	QuickSort(arr)
-	t.Logf("排序之后:%+v", arr)
+	t.Logf("after sort: %+v", arr)
 	if !sort.IntsAreSorted(arr) {
 		t.Fatalf("quick sort failed: %+v", arr)
 	}
 }
 
-// 回归:仅 t.Log 烟测曾掩盖 MergeSort P0,此处对升序/降序/重复/边界全部断言。
+// Regression: a smoke test using only t.Log once masked the MergeSort P0 bug,
+// so here ascending/descending/duplicates/boundary are all asserted.
 func TestQuickSortCorrectness(t *testing.T) {
 	cases := [][]int{
-		{1, 2, 3, 4, 5},          // 升序
-		{5, 4, 3, 2, 1},          // 降序
-		{3, 1, 4, 1, 5, 9, 2, 6}, // 随机含重复
-		{2, 2, 2, 2},             // 全等
-		{1},                      // 单元素
-		{},                       // 空
-		{0, -5, 3, -1, 2},        // 含负数
+		{1, 2, 3, 4, 5},          // ascending
+		{5, 4, 3, 2, 1},          // descending
+		{3, 1, 4, 1, 5, 9, 2, 6}, // random with duplicates
+		{2, 2, 2, 2},             // all-equal
+		{1},                      // single element
+		{},                       // empty
+		{0, -5, 3, -1, 2},        // contains negatives
 	}
 	for _, in := range cases {
 		got := append([]int(nil), in...)

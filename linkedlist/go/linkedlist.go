@@ -7,7 +7,7 @@ import (
 	"sync"
 )
 
-// ErrIndexOutOfRange 表示插入/删除索引越界
+// ErrIndexOutOfRange indicates an out-of-range index on insert/delete
 var ErrIndexOutOfRange = errors.New("index out of range")
 
 type ListNode struct {
@@ -17,7 +17,7 @@ type ListNode struct {
 
 type LinkedList struct {
 	sync.RWMutex
-	head *ListNode // 哨兵
+	head *ListNode // sentinel
 }
 
 func NewLinkedList() *LinkedList {
@@ -26,7 +26,7 @@ func NewLinkedList() *LinkedList {
 	}
 }
 
-// 获取第一个元素
+// GetFirst returns the first element
 func (this *LinkedList) GetFirst() any {
 	this.RLock()
 	defer this.RUnlock()
@@ -36,7 +36,7 @@ func (this *LinkedList) GetFirst() any {
 	return this.head.next.element
 }
 
-// 在头部添加元素
+// AddFirst adds an element to the head
 func (this *LinkedList) AddFirst(element any) {
 	this.Lock()
 	defer this.Unlock()
@@ -78,7 +78,7 @@ func (this *LinkedList) AddLast(element any) {
 	}
 }
 
-// 打印链表
+// String returns a printable representation of the list
 func (this *LinkedList) String() string {
 	this.RLock()
 	defer this.RUnlock()
@@ -91,7 +91,7 @@ func (this *LinkedList) String() string {
 	return fmt.Sprintf("[ %s ]", strings.Join(ll, "->"))
 }
 
-// 判断链表是否是空链表
+// isEmpty reports whether the list is empty
 func (this *LinkedList) isEmpty() bool {
 	if this.head == nil || this.head.next == nil {
 		return true
@@ -99,14 +99,14 @@ func (this *LinkedList) isEmpty() bool {
 	return false
 }
 
-// 是否是空链表
+// IsEmpty reports whether the list is empty
 func (this *LinkedList) IsEmpty() bool {
 	this.RLock()
 	defer this.RUnlock()
 	return this.isEmpty()
 }
 
-// 反转链表
+// Reverse reverses the list in place
 func (this *LinkedList) Reverse() {
 	this.Lock()
 	defer this.Unlock()
@@ -125,7 +125,7 @@ func (this *LinkedList) Reverse() {
 	this.head.next = pre
 }
 
-// 删除第一个节点
+// RemoveFirst removes and returns the first node
 func (this *LinkedList) RemoveFirst() any {
 	this.Lock()
 	defer this.Unlock()
@@ -137,7 +137,7 @@ func (this *LinkedList) RemoveFirst() any {
 	return ret
 }
 
-// 删除尾部元素
+// RemoveLast removes and returns the tail element
 func (this *LinkedList) RemoveLast() any {
 	this.Lock()
 	defer this.Unlock()
@@ -153,7 +153,7 @@ func (this *LinkedList) RemoveLast() any {
 	return ret
 }
 
-// 是否包含元素
+// Contains reports whether the list holds the element
 func (this *LinkedList) Contains(element any) bool {
 	this.RLock()
 	defer this.RUnlock()
@@ -170,7 +170,7 @@ func (this *LinkedList) Contains(element any) bool {
 	return false
 }
 
-// Insert 在 index 位置插入元素,合法区间 [1, size+1](1 为头插,size+1 为尾插),越界返回 ErrIndexOutOfRange
+// Insert adds element at the given index; valid range is [1, size+1] (1 inserts at head, size+1 appends at tail); out-of-range returns ErrIndexOutOfRange
 func (this *LinkedList) Insert(index int, element any) error {
 	this.Lock()
 	defer this.Unlock()
@@ -182,7 +182,7 @@ func (this *LinkedList) Insert(index int, element any) error {
 	for ; i < index && pre.next != nil; i++ {
 		pre = pre.next
 	}
-	// 推进不足 index-1 步说明 index > size+1,越界而非静默尾插
+	// fewer than index-1 steps advanced means index > size+1: out of range, not a silent tail-append
 	if i < index {
 		return ErrIndexOutOfRange
 	}
@@ -194,7 +194,7 @@ func (this *LinkedList) Insert(index int, element any) error {
 	return nil
 }
 
-// 判断单链表是否有环
+// HasCycle reports whether the singly linked list has a cycle
 func (this *LinkedList) HasCycle() bool {
 	this.RLock()
 	defer this.RUnlock()
@@ -213,7 +213,7 @@ func (this *LinkedList) HasCycle() bool {
 	return false
 }
 
-// 获取链表的长度
+// Size returns the length of the list
 func (this *LinkedList) Size() int {
 	this.RLock()
 	defer this.RUnlock()
@@ -229,7 +229,7 @@ func (this *LinkedList) Size() int {
 	return num
 }
 
-// 根据索引删除节点
+// DeleteByIndex deletes the node at the given index
 func (this *LinkedList) DeleteByIndex(index int) {
 	this.Lock()
 	defer this.Unlock()
@@ -246,7 +246,7 @@ func (this *LinkedList) DeleteByIndex(index int) {
 	pre.next = pre.next.next
 }
 
-// 删除倒数的第N个节点
+// DeleteByBottomIndex deletes the Nth node from the end
 func (this *LinkedList) DeleteByBottomIndex(index int) {
 	this.Lock()
 	defer this.Unlock()
@@ -268,7 +268,7 @@ func (this *LinkedList) DeleteByBottomIndex(index int) {
 	slow.next = slow.next.next
 }
 
-// 获取中间节点
+// FindMiddleNode returns the middle node
 func (this *LinkedList) FindMiddleNode() *ListNode {
 	this.RLock()
 	defer this.RUnlock()

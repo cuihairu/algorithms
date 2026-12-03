@@ -2,7 +2,7 @@ package queue
 
 import "testing"
 
-// 编译期守卫:LinkedListQueue 必须实现 Queue 接口
+// Compile-time guard: LinkedListQueue must implement the Queue interface
 var _ Queue = (*LinkedListQueue)(nil)
 
 func TestLinkedListQueueEmpty(t *testing.T) {

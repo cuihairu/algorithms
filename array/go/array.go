@@ -27,13 +27,14 @@ func (a *Array[T]) Len() uint {
 	return a.len
 }
 
-// 获取当前数组定义的容量
+// Cap returns the capacity declared for this array.
 func (a *Array[T]) Cap() uint {
 	return uint(cap(a.data))
 }
 
 func (a *Array[T]) isIndexOutOfRange(index uint) bool {
-	// 元素读写只对已占用区间 [0, len) 合法;容量仅决定可扩展上限
+	// Element access is only valid over the occupied range [0, len); capacity only
+	// bounds how far the array can grow.
 	return index >= a.Len()
 }
 
@@ -45,7 +46,7 @@ func (a *Array[T]) Find(index uint) (T, error) {
 	return a.data[index], nil
 }
 
-// 插入值到索引index上,合法区间 [0, len](等于 len 即尾插)
+// Insert puts v at index; the valid range is [0, len] (index == len appends at the tail).
 func (a *Array[T]) Insert(index uint, v T) error {
 	if index > a.Len() {
 		return OutOfRange
@@ -61,7 +62,7 @@ func (a *Array[T]) Insert(index uint, v T) error {
 	return nil
 }
 
-// 追加尾部
+// Append adds v to the tail.
 func (a *Array[T]) Append(v T) error {
 	return a.Insert(a.len, v)
 }
@@ -79,13 +80,13 @@ func (a *Array[T]) Pop(index uint) (T, error) {
 	return v, nil
 }
 
-// 删除
+// Delete removes the element at index.
 func (a *Array[T]) Delete(index uint) error {
 	_, err := a.Pop(index)
 	return err
 }
 
-// 方便打印
+// String renders the array for printing.
 func (a *Array[T]) String() string {
 	l := make([]string, a.len, a.len)
 	for i := uint(0); i < a.len; i++ {

@@ -1,13 +1,14 @@
-// Package heap 提供最小堆数据结构。
+// Package heap provides the min-heap data structure.
 //
-// 非线程安全:Heap 不含同步机制,并发访问需调用方自行加锁。
+// Not thread-safe: Heap contains no synchronization; concurrent access requires
+// the caller to add its own locking.
 package heap
 
 import (
 	"golang.org/x/exp/constraints"
 )
 
-// Heap 最小堆,数组实现
+// Heap is a min-heap backed by a slice.
 type Heap[T constraints.Ordered] struct {
 	data []T
 }
@@ -16,7 +17,7 @@ func NewHeap[T constraints.Ordered]() *Heap[T] {
 	return &Heap[T]{}
 }
 
-// NewHeapFrom 由既有切片建堆(自底向上堆化,O(n))
+// NewHeapFrom builds a heap from an existing slice (bottom-up heapify, O(n)).
 func NewHeapFrom[T constraints.Ordered](vals []T) *Heap[T] {
 	h := &Heap[T]{data: make([]T, len(vals))}
 	copy(h.data, vals)
@@ -34,7 +35,7 @@ func (this *Heap[T]) IsEmpty() bool {
 	return len(this.data) == 0
 }
 
-// Peek 取堆顶(最小值),空堆返回 false
+// Peek returns the heap top (the minimum value); it reports false on an empty heap.
 func (this *Heap[T]) Peek() (T, bool) {
 	if this.IsEmpty() {
 		var zero T
@@ -48,7 +49,7 @@ func (this *Heap[T]) Push(v T) {
 	this.siftUp(len(this.data) - 1)
 }
 
-// Pop 弹出堆顶(最小值),空堆返回 false
+// Pop removes and returns the heap top (the minimum value); it reports false on an empty heap.
 func (this *Heap[T]) Pop() (T, bool) {
 	if this.IsEmpty() {
 		var zero T

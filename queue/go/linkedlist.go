@@ -5,7 +5,7 @@ import (
 	"strings"
 )
 
-// 编译期接口守卫:LinkedListQueue 必须实现 Queue
+// Compile-time interface guard: LinkedListQueue must implement Queue
 var _ Queue = (*LinkedListQueue)(nil)
 
 type node struct {

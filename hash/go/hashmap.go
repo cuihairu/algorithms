@@ -1,9 +1,9 @@
-// Package hash 提供哈希表数据结构。
+// Package hash provides hash table data structures.
 //
-// 非线程安全:HashMap 不含同步机制,并发访问需调用方自行加锁。
+// Not thread-safe: HashMap has no synchronization; concurrent use requires the caller to add its own locking.
 package hash
 
-// HashMap 字符串键哈希表,链地址法,负载因子超过 1 时倍增扩容
+// HashMap is a string-keyed hash table using separate chaining, doubling the bucket count (double-and-grow) once the load factor exceeds 1.
 type HashMap struct {
 	buckets [][]entry
 	size    int
@@ -33,7 +33,7 @@ func (this *HashMap) IsEmpty() bool {
 	return this.size == 0
 }
 
-// Put 写入键值,已存在则覆盖并返回旧值
+// Put writes a key/value pair; an existing key is overwritten and its old value returned.
 func (this *HashMap) Put(key string, value any) (old any, existed bool) {
 	if float64(this.size+1)/float64(len(this.buckets)) > maxLoadFactor {
 		this.resize()
@@ -51,7 +51,7 @@ func (this *HashMap) Put(key string, value any) (old any, existed bool) {
 	return nil, false
 }
 
-// Get 读取键值,不存在返回 false
+// Get reads a key's value; it returns false when the key is absent.
 func (this *HashMap) Get(key string) (any, bool) {
 	idx := this.indexOf(key)
 	for i := range this.buckets[idx] {
@@ -62,13 +62,13 @@ func (this *HashMap) Get(key string) (any, bool) {
 	return nil, false
 }
 
-// Contains 判断键是否存在
+// Contains reports whether a key exists.
 func (this *HashMap) Contains(key string) bool {
 	_, ok := this.Get(key)
 	return ok
 }
 
-// Delete 删除键,存在返回旧值
+// Delete removes a key, returning its old value when present.
 func (this *HashMap) Delete(key string) (old any, existed bool) {
 	idx := this.indexOf(key)
 	for i := range this.buckets[idx] {
@@ -82,7 +82,7 @@ func (this *HashMap) Delete(key string) (old any, existed bool) {
 	return nil, false
 }
 
-// Keys 返回全部键(顺序不定)
+// Keys returns all keys in unspecified order.
 func (this *HashMap) Keys() []string {
 	keys := make([]string, 0, this.size)
 	for _, bucket := range this.buckets {
@@ -93,7 +93,7 @@ func (this *HashMap) Keys() []string {
 	return keys
 }
 
-// fnv1a FNV-1a 32 位哈希
+// fnv1a is the 32-bit FNV-1a hash.
 func fnv1a(key string) uint32 {
 	var h uint32 = 2166136261
 	for i := 0; i < len(key); i++ {
@@ -104,7 +104,7 @@ func fnv1a(key string) uint32 {
 }
 
 func (this *HashMap) indexOf(key string) int {
-	// 桶数恒为 2 的幂且上限远小于 uint32 最大值,掩码转换无实际溢出;gosec G115 误报
+	// The bucket count is always a power of two and far below the uint32 maximum, so the mask conversion cannot actually overflow; gosec G115 is a false positive.
 	return int(fnv1a(key) & uint32(len(this.buckets)-1)) // #nosec G115
 }
 

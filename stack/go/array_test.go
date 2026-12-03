@@ -2,7 +2,7 @@ package stack
 
 import "testing"
 
-// 编译期守卫:ArrayStack 必须实现 Stack 接口
+// Compile-time guard: ArrayStack must implement the Stack interface.
 var _ Stack = (*ArrayStack)(nil)
 
 func TestArrayStackEmpty(t *testing.T) {
@@ -81,7 +81,7 @@ func TestArrayStackFlushReuse(t *testing.T) {
 		t.Fatalf("top after flush = %v, want nil", s.Top())
 	}
 
-	// 复用:flush 后再 push,逻辑大小必须正确
+	// Reuse: pushing again after flush must keep the logical size correct
 	s.Push(7)
 	if s.Size() != 1 {
 		t.Fatalf("size after flush+push = %d, want 1", s.Size())

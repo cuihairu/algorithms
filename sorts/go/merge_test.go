@@ -7,27 +7,28 @@ import (
 )
 
 func TestMergeSort(t *testing.T) {
-	t.Log("合并排序")
+	t.Log("merge sort")
 	arr := []int{10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0}
-	t.Logf("排序之前:%+v", arr)
+	t.Logf("before sort: %+v", arr)
 	MergeSort(arr)
-	t.Logf("排序之后:%+v", arr)
+	t.Logf("after sort: %+v", arr)
 	if !sort.IntsAreSorted(arr) {
 		t.Fatalf("not sorted: %+v", arr)
 	}
 }
 
-// 回归:merge 在取左侧元素时忘了 i++,左<=右即死循环越界 panic。
-// 非断言烟测曾掩盖此缺陷,此处对升序/降序/重复/随机/边界全部断言。
+// Regression: merge forgot to i++ when taking the left-side element, so with left <= right
+// it spun forever until an out-of-bounds panic; a non-asserting smoke test masked this,
+// so ascending/descending/duplicates/random/boundary are all asserted here.
 func TestMergeSortCorrectness(t *testing.T) {
 	cases := [][]int{
-		{1, 2, 3, 4, 5},          // 升序(触发原 panic)
-		{5, 4, 3, 2, 1},          // 降序
-		{3, 1, 4, 1, 5, 9, 2, 6}, // 随机含重复
-		{2, 2, 2, 2},             // 全等
-		{1},                      // 单元素
-		{},                       // 空
-		{0, -5, 3, -1, 2},        // 含负数
+		{1, 2, 3, 4, 5},          // ascending (triggers the original panic)
+		{5, 4, 3, 2, 1},          // descending
+		{3, 1, 4, 1, 5, 9, 2, 6}, // random with duplicates
+		{2, 2, 2, 2},             // all-equal
+		{1},                      // single element
+		{},                       // empty
+		{0, -5, 3, -1, 2},        // contains negatives
 	}
 	for _, in := range cases {
 		got := append([]int(nil), in...)

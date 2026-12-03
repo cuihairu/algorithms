@@ -1,6 +1,6 @@
-// Package queue 提供队列数据结构。
+// Package queue provides queue data structures.
 //
-// 非线程安全:ArrayQueue/LinkedListQueue 不含同步机制,并发访问需调用方自行加锁。
+// Not thread-safe: ArrayQueue/LinkedListQueue have no synchronization; concurrent use requires the caller to add its own locking.
 package queue
 
 import (
@@ -8,12 +8,12 @@ import (
 	"strings"
 )
 
-// 编译期接口守卫:ArrayQueue 必须实现 Queue
+// Compile-time interface guard: ArrayQueue must implement Queue
 var _ Queue = (*ArrayQueue)(nil)
 
 type ArrayQueue struct {
 	data []any
-	head int // 队首游标
+	head int // head cursor
 }
 
 func NewArrayQueue() *ArrayQueue {
@@ -31,7 +31,7 @@ func (this *ArrayQueue) Size() int {
 }
 
 func (this *ArrayQueue) Enqueue(v any) {
-	// 稳态下前部已出队槽位不复用会令底层切片随总操作数无限增长;当前半部分已消费时前移压实
+	// without reusing the dequeued slots at the front, the underlying slice would grow without bound with the total operation count in steady state; compact forward once the front half has been consumed
 	if this.head > 0 && this.head >= len(this.data)/2 {
 		copy(this.data, this.data[this.head:])
 		this.data = this.data[:len(this.data)-this.head]
@@ -46,7 +46,7 @@ func (this *ArrayQueue) Dequeue() any {
 	}
 	v := this.data[this.head]
 	this.head++
-	// 清空后回收切片,避免游标单调增长
+	// recycle the slice once emptied, avoiding monotonic cursor growth
 	if this.IsEmpty() {
 		this.data = this.data[:0]
 		this.head = 0

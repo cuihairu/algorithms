@@ -8,9 +8,10 @@ import (
 
 const maxCountingRange = 1 << 20
 
-// countingRangeFits 报告值域跨度是否落在计数主路径内（span < maxCountingRange）。
-// 提取为独立谓词使测试可直接断言边界分支选择：计数/退化两路径输出恒等，
-// 仅靠排序输出无法区分 span >= maxCountingRange 与 > 的 off-by-one 回归。
+// countingRangeFits reports whether the value-range span fits the counting main path (span < maxCountingRange).
+// Extracted as an independent predicate so tests can directly assert the boundary branch choice:
+// the counting/fallback paths have identical output,
+// and the sorted output alone cannot distinguish an off-by-one regression of span >= maxCountingRange vs >.
 func countingRangeFits(span uint64) bool {
 	return span < maxCountingRange
 }
@@ -31,8 +32,9 @@ func CountingSort[T constraints.Integer](arr []T) {
 		}
 	}
 
-	// 值域超过阈值时退化为稳定比较排序,避免 make 分配数 TB 级计数数组导致 OOM/挂起;
-	// 同时规避窄整型 max-min+1 提前回绕为 0 的性能降级。
+	// when the value range exceeds the threshold, fall back to a stable comparison sort, avoiding an
+	// OOM/hang from make allocating a multi-terabyte count array; it also avoids the performance
+	// degradation of a narrow integer's max-min+1 wrapping to 0 early.
 	span := uint64(max) - uint64(min)
 	if !countingRangeFits(span) {
 		sort.SliceStable(arr, func(i, j int) bool { return arr[i] < arr[j] })
@@ -41,7 +43,7 @@ func CountingSort[T constraints.Integer](arr []T) {
 
 	count := make([]int, span+1)
 	for i := range arr {
-		count[int(uint64(arr[i])-uint64(min))]++ // #nosec G115 -- 索引 < span < 1<<20,无实际溢出
+		count[int(uint64(arr[i])-uint64(min))]++ // #nosec G115 -- index < span < 1<<20, no real overflow
 	}
 	for i := 1; i <= int(span); i++ {
 		count[i] += count[i-1]
@@ -49,9 +51,9 @@ func CountingSort[T constraints.Integer](arr []T) {
 
 	tmpArr := make([]T, n)
 	for i := n - 1; i >= 0; i-- {
-		index := count[int(uint64(arr[i])-uint64(min))] - 1 // #nosec G115 -- 索引 < span < 1<<20,无实际溢出
+		index := count[int(uint64(arr[i])-uint64(min))] - 1 // #nosec G115 -- index < span < 1<<20, no real overflow
 		tmpArr[index] = arr[i]
-		count[int(uint64(arr[i])-uint64(min))]-- // #nosec G115 -- 索引 < span < 1<<20,无实际溢出
+		count[int(uint64(arr[i])-uint64(min))]-- // #nosec G115 -- index < span < 1<<20, no real overflow
 	}
 
 	copy(arr, tmpArr)

@@ -3,14 +3,14 @@ package sorts
 import "golang.org/x/exp/constraints"
 
 func partition[T constraints.Ordered](arr []T, start, end int) int {
-	// 选取最后一位当对比数字
+	// use the last element as the pivot
 	pivot := arr[end]
 
 	var i = start
 	for j := start; j < end; j++ {
 		if arr[j] < pivot {
 			if !(i == j) {
-				// 交换位置
+				// swap positions
 				arr[i], arr[j] = arr[j], arr[i]
 			}
 			i++

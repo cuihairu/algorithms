@@ -1,6 +1,7 @@
-// Package stack 提供栈数据结构。
+// Package stack provides stack data structures.
 //
-// 非线程安全:ArrayStack/LinkedListStack 不含同步机制,并发访问需调用方自行加锁。
+// Not thread-safe: ArrayStack/LinkedListStack contain no synchronization; concurrent
+// access requires the caller to add its own locking.
 package stack
 
 import (
@@ -75,5 +76,5 @@ func (this *ArrayStack) String() string {
 	return fmt.Sprintf("[%s]", strings.Join(ss, "<"))
 }
 
-// 编译期断言:ArrayStack 实现 Stack 接口
+// Compile-time assertion: ArrayStack implements the Stack interface.
 var _ Stack = (*ArrayStack)(nil)

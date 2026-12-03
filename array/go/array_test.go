@@ -61,7 +61,8 @@ func TestPop(t *testing.T) {
 	t.Logf("%v", v)
 }
 
-// 回归:边界必须以 len 为准,不能用 cap(否则对未占用区间返回零值/写空洞)
+// Regression: bounds must be judged against len, not cap (otherwise unoccupied
+// slots read back as zero values / writes would punch holes in the tail region).
 func TestOutOfRangeOnLogicalLength(t *testing.T) {
 	a := NewArray[int](10)
 	a.Append(1)
@@ -88,7 +89,7 @@ func TestOutOfRangeOnLogicalLength(t *testing.T) {
 		t.Fatalf("Find on empty want OutOfRange, got %v", err)
 	}
 
-	// 合法插入后内容与长度完好
+	// After a legal insert, contents and length must stay intact
 	if err := a.Insert(2, 99); err != nil {
 		t.Fatalf("Insert(len) want ok, got %v", err)
 	}
@@ -97,11 +98,11 @@ func TestOutOfRangeOnLogicalLength(t *testing.T) {
 	}
 }
 
-// 回归:满数组越界插入应返回 OutOfRange 而非 FullArray
+// Regression: an out-of-range insert on a full array must return OutOfRange, not FullArray
 func TestFullArrayOutOfRangeInsert(t *testing.T) {
 	a := NewArray[int](2)
 	a.Append(1)
-	a.Append(2) // 满
+	a.Append(2) // full
 
 	if err := a.Insert(5, 9); err != OutOfRange {
 		t.Fatalf("full array out-of-range insert want OutOfRange, got %v", err)

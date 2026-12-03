@@ -2,7 +2,7 @@ package queue
 
 import "testing"
 
-// 编译期守卫:ArrayQueue 必须实现 Queue 接口
+// Compile-time guard: ArrayQueue must implement the Queue interface
 var _ Queue = (*ArrayQueue)(nil)
 
 func TestArrayQueueEmpty(t *testing.T) {
@@ -70,7 +70,7 @@ func TestArrayQueueFlushReuse(t *testing.T) {
 	q := NewArrayQueue()
 	q.Enqueue(9)
 	q.Enqueue(8)
-	// 出队一部分,让队首游标前移,再验证 Flush 复用
+	// dequeue some entries to advance the head cursor, then verify Flush reuse
 	q.Dequeue()
 	q.Flush()
 	if !q.IsEmpty() {
@@ -92,13 +92,13 @@ func TestArrayQueueFlushReuse(t *testing.T) {
 	}
 }
 
-// 回归:稳态下 Enqueue 恒定 append 使底层切片容量随总操作数增长而非随当前大小;此处验证容量有界。
+// Regression: in steady state Enqueue always appended, so the underlying slice capacity grew with the total operation count rather than the current size; this verifies the capacity stays bounded.
 func TestArrayQueueBoundedMemory(t *testing.T) {
 	q := NewArrayQueue()
 	for i := 0; i < 16; i++ {
 		q.Enqueue(i)
 	}
-	// 稳态:每轮入队1出队1,保持 16 个元素,共 10000 轮
+	// steady state: enqueue 1 and dequeue 1 per round, keeping 16 elements, for 10000 rounds
 	for i := 0; i < 10000; i++ {
 		q.Enqueue(i)
 		q.Dequeue()
@@ -109,7 +109,7 @@ func TestArrayQueueBoundedMemory(t *testing.T) {
 	if q.Size() != 16 {
 		t.Fatalf("size = %d, want 16", q.Size())
 	}
-	// 压实后出队仍应保持 FIFO 顺序且元素完整;稳态末尾 16 个元素为 9984..9999
+	// after compaction dequeues must still keep FIFO order with complete elements; the last 16 elements in steady state are 9984..9999
 	for i := 0; i < 16; i++ {
 		v, _ := q.Dequeue().(int)
 		want := 9984 + i

@@ -2,7 +2,7 @@ package stack
 
 import "testing"
 
-// 编译期守卫:LinkedListStack 必须实现 Stack 接口
+// Compile-time guard: LinkedListStack must implement the Stack interface.
 var _ Stack = (*LinkedListStack)(nil)
 
 func TestLinkedListStackEmpty(t *testing.T) {

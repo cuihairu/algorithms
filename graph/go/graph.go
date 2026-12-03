@@ -1,9 +1,9 @@
-// Package graph 提供邻接表无权图数据结构。
+// Package graph provides adjacency-list unweighted graph data structures.
 //
-// 非线程安全:Graph 不含同步机制,并发访问需调用方自行加锁。
+// Not thread-safe: Graph has no synchronization; concurrent use requires the caller to add its own locking.
 package graph
 
-// Graph 邻接表无权图,顶点为字符串,支持有向/无向
+// Graph is an adjacency-list unweighted graph with string vertices, supporting directed/undirected modes.
 type Graph struct {
 	adj      map[string][]string
 	directed bool
@@ -17,14 +17,14 @@ func NewGraph(directed bool) *Graph {
 	}
 }
 
-// AddVertex 添加顶点,已存在则不动作
+// AddVertex adds a vertex; it is a no-op if the vertex already exists.
 func (this *Graph) AddVertex(v string) {
 	if _, ok := this.adj[v]; !ok {
 		this.adj[v] = nil
 	}
 }
 
-// AddEdge 添加边,端点不存在时自动补顶点,重复边不动作
+// AddEdge adds an edge, auto-creating missing endpoint vertices; a duplicate edge is a no-op.
 func (this *Graph) AddEdge(from, to string) {
 	if this.hasEdge(from, to) {
 		return
@@ -33,7 +33,7 @@ func (this *Graph) AddEdge(from, to string) {
 	this.AddVertex(to)
 	this.adj[from] = append(this.adj[from], to)
 	this.edges++
-	// 无向自环 from==to 时反向追加会重复写入同一邻接表,仅在两端点不同时补反向边
+	// For an undirected self-loop (from==to), appending the reverse entry would write the same adjacency list twice; add the reverse edge only when the two endpoints differ.
 	if !this.directed && from != to {
 		this.adj[to] = append(this.adj[to], from)
 	}
@@ -62,12 +62,12 @@ func (this *Graph) Neighbors(v string) []string {
 	return out
 }
 
-// HasEdge 判断边是否存在
+// HasEdge reports whether an edge exists.
 func (this *Graph) HasEdge(from, to string) bool {
 	return this.hasEdge(from, to)
 }
 
-// BFS 广度优先遍历,返回从 start 可达的访问序
+// BFS performs a breadth-first traversal and returns the visit order reachable from start.
 func (this *Graph) BFS(start string) []string {
 	if _, ok := this.adj[start]; !ok {
 		return nil
@@ -88,7 +88,7 @@ func (this *Graph) BFS(start string) []string {
 	return out
 }
 
-// DFS 深度优先遍历(先序),返回从 start 可达的访问序
+// DFS performs a depth-first traversal (pre-order) and returns the visit order reachable from start.
 func (this *Graph) DFS(start string) []string {
 	if _, ok := this.adj[start]; !ok {
 		return nil
@@ -109,7 +109,7 @@ func (this *Graph) DFS(start string) []string {
 	return out
 }
 
-// ShortestPath 返回 from 到 to 的最短路径(边权 1),含两端点;起点即终点返回单点,不可达或顶点不存在返回 nil
+// ShortestPath returns the shortest path from from to to (edge weight 1), including both endpoints; it returns a single vertex when from equals to, and nil when unreachable or a vertex is absent.
 func (this *Graph) ShortestPath(from, to string) []string {
 	if _, ok := this.adj[from]; !ok {
 		return nil
@@ -120,7 +120,7 @@ func (this *Graph) ShortestPath(from, to string) []string {
 	if from == to {
 		return []string{from}
 	}
-	// BFS 记父节点,首次命中 to 时回溯路径
+	// BFS records parents; trace the path back on the first hit of to.
 	parent := map[string]string{from: ""}
 	queue := []string{from}
 	for head := 0; head < len(queue); head++ {
@@ -135,7 +135,7 @@ func (this *Graph) ShortestPath(from, to string) []string {
 				for p := cur; p != ""; p = parent[p] {
 					path = append(path, p)
 				}
-				// 当前为 to...from,原地反转
+				// Path is currently to...from; reverse it in place.
 				for i, j := 0, len(path)-1; i < j; i, j = i+1, j-1 {
 					path[i], path[j] = path[j], path[i]
 				}

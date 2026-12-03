@@ -10,7 +10,7 @@ func newList(vals ...any) *LinkedList {
 	return l
 }
 
-// elements 按序取出链表全部元素(内部测试可直接访问节点)
+// elements returns all elements of the list in order (internal tests can access the nodes directly)
 func elements(l *LinkedList) []any {
 	var out []any
 	for n := l.head.next; n != nil; n = n.next {
@@ -138,7 +138,7 @@ func TestLinkedListInsert(t *testing.T) {
 	}
 
 	l3 := newList(1, 2)
-	if err := l3.Insert(3, 3); err != nil { // index==size+1: 追加到尾部
+	if err := l3.Insert(3, 3); err != nil { // index==size+1: append at the tail
 		t.Fatalf("Insert(size+1) returned error: %v", err)
 	}
 	if l3.Size() != 3 || l3.GetLast() != 3 {
@@ -154,9 +154,9 @@ func TestLinkedListInsert(t *testing.T) {
 	}
 }
 
-// 回归:Insert 边界覆盖 index==1 头插与空链表合法插入(size+1==1),且越界不破坏链表。
+// Regression: Insert boundaries cover index==1 head insert and the legal insert on an empty list (size+1==1), and an out-of-range index must not corrupt the list.
 func TestLinkedListInsertBoundaries(t *testing.T) {
-	// index==1:头插
+	// index==1: head insert
 	l := newList(2, 3)
 	if err := l.Insert(1, 1); err != nil {
 		t.Fatalf("Insert(1,1) returned error: %v", err)
@@ -165,7 +165,7 @@ func TestLinkedListInsertBoundaries(t *testing.T) {
 		t.Fatalf("after head insert = %v, want [1 2 3]", elements(l))
 	}
 
-	// 空链表合法插入:size+1==1,等价于头插/尾插
+	// legal insert on an empty list: size+1==1, equivalent to head/tail insert
 	empty := NewLinkedList()
 	if err := empty.Insert(1, 42); err != nil {
 		t.Fatalf("Insert on empty list returned error: %v", err)
@@ -174,7 +174,7 @@ func TestLinkedListInsertBoundaries(t *testing.T) {
 		t.Fatalf("empty list after insert = %v, want [42]", elements(empty))
 	}
 
-	// 空链表越界:index==0 与 index>1 均应报错且不修改
+	// out of range on an empty list: both index==0 and index>1 must error without modifying
 	for _, idx := range []int{0, 2} {
 		e := NewLinkedList()
 		if err := e.Insert(idx, 7); err != ErrIndexOutOfRange {
@@ -217,7 +217,7 @@ func TestLinkedListHasCycle(t *testing.T) {
 		t.Fatal("single node acyclic list reported cycle")
 	}
 
-	// 手工构造环:1->2->3->2
+	// hand-built cycle: 1->2->3->2
 	c := &LinkedList{head: &ListNode{}}
 	n1 := &ListNode{element: 1}
 	n2 := &ListNode{element: 2}
@@ -239,7 +239,7 @@ func TestLinkedListDeleteByIndex(t *testing.T) {
 	if l.Size() != 2 {
 		t.Fatalf("size after DeleteByIndex(0) = %d, want 2", l.Size())
 	}
-	l.DeleteByIndex(9) // 越界: no-op
+	l.DeleteByIndex(9) // out of range: no-op
 	if l.Size() != 2 {
 		t.Fatalf("size after out-of-range delete = %d, want 2", l.Size())
 	}
@@ -255,15 +255,15 @@ func TestLinkedListDeleteByIndex(t *testing.T) {
 
 func TestLinkedListDeleteByBottomIndex(t *testing.T) {
 	l := newList(1, 2, 3)
-	l.DeleteByBottomIndex(1) // 删倒数第1个(3) -> [1,2]
+	l.DeleteByBottomIndex(1) // delete the 1st from the end (3) -> [1,2]
 	if !sameSeq(elements(l), 1, 2) {
 		t.Fatalf("elements = %v, want [1 2]", elements(l))
 	}
-	l.DeleteByBottomIndex(2) // 删倒数第2个(1) -> [2]
+	l.DeleteByBottomIndex(2) // delete the 2nd from the end (1) -> [2]
 	if !sameSeq(elements(l), 2) {
 		t.Fatalf("elements = %v, want [2]", elements(l))
 	}
-	l.DeleteByBottomIndex(5) // 越界: no-op
+	l.DeleteByBottomIndex(5) // out of range: no-op
 	if l.Size() != 1 {
 		t.Fatalf("size after out-of-range delete = %d, want 1", l.Size())
 	}
@@ -273,7 +273,7 @@ func TestLinkedListFindMiddleNode(t *testing.T) {
 	if m := newList(1, 2, 3).FindMiddleNode(); m == nil || m.element != 2 {
 		t.Fatalf("middle of [1,2,3] = %v, want 2", m)
 	}
-	// 偶数长度取前一个中点
+	// even length returns the first of the two middle nodes
 	if m := newList(1, 2, 3, 4).FindMiddleNode(); m == nil || m.element != 2 {
 		t.Fatalf("middle of [1,2,3,4] = %v, want 2", m)
 	}

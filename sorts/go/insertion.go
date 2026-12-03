@@ -3,8 +3,8 @@ package sorts
 import "golang.org/x/exp/constraints"
 
 /*
-插入排序
-@param array 数组
+Insertion sort
+@param array the array to sort
 */
 func InsertionSort[T constraints.Ordered](arr []T) {
 	n := len(arr)

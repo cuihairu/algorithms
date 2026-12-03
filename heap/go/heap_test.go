@@ -30,7 +30,7 @@ func TestHeapPushPopOrder(t *testing.T) {
 		t.Fatalf("peek = %v,%v want 1,true", v, ok)
 	}
 
-	// 弹出顺序必须升序
+	// Pop order must be ascending
 	want := []int{1, 2, 3, 4, 5, 6, 7, 8, 9}
 	for i, w := range want {
 		v, ok := h.Pop()

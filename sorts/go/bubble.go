@@ -5,8 +5,8 @@ import (
 )
 
 /*
-冒泡排序
-@param array 代表数组
+Bubble sort
+@param array the array to sort
 https://visualgo.net/zh/sorting?slide=1-3
 */
 func BubbleSort[T constraints.Ordered](arr []T) {
@@ -16,7 +16,7 @@ func BubbleSort[T constraints.Ordered](arr []T) {
 	}
 
 	for i := 0; i < n; i++ {
-		// 提前退出标志
+		// early-exit flag
 		swap := false
 		for j := 0; j < n-i-1; j++ {
 			if arr[j] > arr[j+1] {
@@ -24,7 +24,7 @@ func BubbleSort[T constraints.Ordered](arr []T) {
 				swap = true
 			}
 		}
-		// 如果没有数据交换，那么说明数组已经是排序状态可以提前退出
+		// if no data was swapped, the array is already sorted and we can exit early
 		if !swap {
 			break
 		}

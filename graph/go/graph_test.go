@@ -25,7 +25,7 @@ func TestGraphEmpty(t *testing.T) {
 func TestGraphAddVertexEdge(t *testing.T) {
 	g := NewGraph(true)
 	g.AddVertex("a")
-	g.AddVertex("a") // 重复添加不动作
+	g.AddVertex("a") // duplicate add is a no-op
 	if g.VertexCount() != 1 {
 		t.Fatalf("vertex count = %d, want 1", g.VertexCount())
 	}
@@ -44,12 +44,12 @@ func TestGraphAddVertexEdge(t *testing.T) {
 		t.Fatal("directed graph should not have reverse edge")
 	}
 
-	g.AddEdge("a", "b") // 重复边不动作
+	g.AddEdge("a", "b") // duplicate edge is a no-op
 	if g.EdgeCount() != 1 {
 		t.Fatalf("edge count = %d, want 1", g.EdgeCount())
 	}
 
-	// 有向图:b 不可达 a
+	// Directed graph: a is unreachable from b
 	if got := g.BFS("b"); !eqSeq(got, []string{"b"}) {
 		t.Fatalf("BFS from b = %v, want [b]", got)
 	}
@@ -69,7 +69,7 @@ func TestGraphBFSDirected(t *testing.T) {
 	if got := g.DFS("a"); !eqSeq(got, []string{"a", "b", "d", "c", "e"}) {
 		t.Fatalf("DFS = %v, want [a b d c e]", got)
 	}
-	// 不可达分支
+	// Unreachable branch
 	if got := g.BFS("d"); !eqSeq(got, []string{"d"}) {
 		t.Fatalf("BFS from d = %v, want [d]", got)
 	}
@@ -94,7 +94,7 @@ func TestGraphUndirected(t *testing.T) {
 	}
 }
 
-// 回归:无向 AddEdge(A,A) 曾向自身邻接表追加两次,Neighbors(a)=[a a];自环应只记一次。
+// Regression: undirected AddEdge(A,A) once appended the self adjacency list twice, giving Neighbors(a)=[a a]; a self-loop must be recorded only once.
 func TestGraphUndirectedSelfLoop(t *testing.T) {
 	g := NewGraph(false)
 	g.AddEdge("a", "a")
@@ -114,7 +114,7 @@ func TestGraphDisconnected(t *testing.T) {
 	g.AddEdge("a", "b")
 	g.AddEdge("x", "y")
 
-	// BFS 不跨连通分量
+	// BFS does not cross connected components
 	if got := g.BFS("a"); !eqSeq(got, []string{"a", "b"}) {
 		t.Fatalf("BFS from a = %v, want [a b]", got)
 	}
@@ -132,22 +132,22 @@ func TestGraphShortestPath(t *testing.T) {
 	g.AddEdge("a", "c")
 	g.AddEdge("c", "e")
 
-	// 最短路径取更少边数的路线
+	// The shortest path takes the route with fewer edges
 	if got := g.ShortestPath("a", "f"); !eqSeq(got, []string{"a", "b", "d", "f"}) {
 		t.Fatalf("shortest a->f = %v, want [a b d f]", got)
 	}
 	if got := g.ShortestPath("a", "e"); !eqSeq(got, []string{"a", "c", "e"}) {
 		t.Fatalf("shortest a->e = %v, want [a c e]", got)
 	}
-	// 起点即终点
+	// Start vertex equals the target
 	if got := g.ShortestPath("a", "a"); !eqSeq(got, []string{"a"}) {
 		t.Fatalf("shortest a->a = %v, want [a]", got)
 	}
-	// 有向图反向不可达
+	// Reverse direction is unreachable in a directed graph
 	if got := g.ShortestPath("f", "a"); got != nil {
 		t.Fatalf("shortest f->a = %v, want nil", got)
 	}
-	// 顶点不存在
+	// Vertex does not exist
 	if got := g.ShortestPath("a", "z"); got != nil {
 		t.Fatalf("shortest a->z = %v, want nil", got)
 	}
@@ -157,7 +157,7 @@ func TestGraphShortestPath(t *testing.T) {
 }
 
 func TestGraphShortestPathDirectBeatsIndirect(t *testing.T) {
-	// 直达边必须胜出:a->c 直达 vs a->b->c
+	// A direct edge must win: a->c direct vs a->b->c
 	g := NewGraph(true)
 	g.AddEdge("a", "b")
 	g.AddEdge("b", "c")
@@ -179,7 +179,7 @@ func TestGraphShortestPathUndirected(t *testing.T) {
 	if got := g.ShortestPath("c", "a"); !eqSeq(got, []string{"c", "b", "a"}) {
 		t.Fatalf("shortest c->a = %v, want [c b a]", got)
 	}
-	// 不连通分量不可达
+	// Unreachable across disconnected components
 	g.AddEdge("x", "y")
 	if got := g.ShortestPath("a", "x"); got != nil {
 		t.Fatalf("shortest a->x = %v, want nil", got)
@@ -187,7 +187,7 @@ func TestGraphShortestPathUndirected(t *testing.T) {
 }
 
 func TestGraphCycle(t *testing.T) {
-	// 有环图遍历必须终止且不重复访问
+	// Traversal on a cyclic graph must terminate without revisiting vertices
 	g := NewGraph(true)
 	g.AddEdge("a", "b")
 	g.AddEdge("b", "c")

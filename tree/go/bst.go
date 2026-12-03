@@ -1,13 +1,13 @@
-// Package tree 提供二叉搜索树数据结构。
+// Package tree provides binary search tree data structures.
 //
-// 非线程安全:BST 不含同步机制,并发访问需调用方自行加锁。
+// Not thread-safe: BST has no synchronization; concurrent use requires the caller to add its own locking.
 package tree
 
 import (
 	"golang.org/x/exp/constraints"
 )
 
-// BST 二叉搜索树,不含重复元素
+// BST is a binary search tree without duplicate elements.
 type BST[T constraints.Ordered] struct {
 	root *bstNode[T]
 	size int
@@ -31,7 +31,7 @@ func (this *BST[T]) IsEmpty() bool {
 	return this.size == 0
 }
 
-// Insert 插入元素,重复元素不动作并返回 false
+// Insert inserts an element; a duplicate is a no-op and returns false.
 func (this *BST[T]) Insert(v T) bool {
 	var inserted bool
 	this.root, inserted = insertNode(this.root, v)
@@ -55,10 +55,10 @@ func insertNode[T constraints.Ordered](node *bstNode[T], v T) (*bstNode[T], bool
 		node.right, inserted = insertNode(node.right, v)
 		return node, inserted
 	}
-	return node, false // 已存在
+	return node, false // already exists
 }
 
-// Search 判断元素是否存在
+// Search reports whether an element exists.
 func (this *BST[T]) Search(v T) bool {
 	cur := this.root
 	for cur != nil {
@@ -73,7 +73,7 @@ func (this *BST[T]) Search(v T) bool {
 	return false
 }
 
-// Remove 删除元素,不存在返回 false
+// Remove removes an element; it returns false when the element is absent.
 func (this *BST[T]) Remove(v T) bool {
 	var removed bool
 	this.root, removed = removeNode(this.root, v)
@@ -97,14 +97,14 @@ func removeNode[T constraints.Ordered](node *bstNode[T], v T) (*bstNode[T], bool
 		node.right, removed = removeNode(node.right, v)
 		return node, removed
 	}
-	// 命中:按子节点数分三种情况
+	// Match found: three cases by the number of children.
 	if node.left == nil {
 		return node.right, true
 	}
 	if node.right == nil {
 		return node.left, true
 	}
-	// 双子节点:用右子树最小节点替换
+	// Two children: replace with the minimum node of the right subtree.
 	succ := node.right
 	for succ.left != nil {
 		succ = succ.left
@@ -114,7 +114,7 @@ func removeNode[T constraints.Ordered](node *bstNode[T], v T) (*bstNode[T], bool
 	return node, true
 }
 
-// Min 最小值,空树返回 false
+// Min returns the minimum value; an empty tree returns false.
 func (this *BST[T]) Min() (T, bool) {
 	if this.root == nil {
 		var zero T
@@ -127,7 +127,7 @@ func (this *BST[T]) Min() (T, bool) {
 	return cur.val, true
 }
 
-// Max 最大值,空树返回 false
+// Max returns the maximum value; an empty tree returns false.
 func (this *BST[T]) Max() (T, bool) {
 	if this.root == nil {
 		var zero T
@@ -140,7 +140,7 @@ func (this *BST[T]) Max() (T, bool) {
 	return cur.val, true
 }
 
-// InOrder 中序遍历,返回升序切片
+// InOrder performs an in-order traversal and returns an ascending slice.
 func (this *BST[T]) InOrder() []T {
 	out := make([]T, 0, this.size)
 	var walk func(node *bstNode[T])
@@ -156,19 +156,19 @@ func (this *BST[T]) InOrder() []T {
 	return out
 }
 
-// Height 返回树高(节点数),空树为 0
+// Height returns the tree height in node count; 0 for an empty tree.
 func (this *BST[T]) Height() int {
 	h, _ := checkBalance(this.root)
 	return h
 }
 
-// IsBalanced 判断是否平衡(每个节点左右子树高度差不超过 1)
+// IsBalanced reports whether the tree is balanced (the height difference between the left and right subtrees of every node is at most 1).
 func (this *BST[T]) IsBalanced() bool {
 	_, ok := checkBalance(this.root)
 	return ok
 }
 
-// checkBalance 一次遍历同时返回子树高与是否平衡,避免 Height 被反复重算
+// checkBalance returns the subtree height and whether it is balanced in a single traversal, so Height is not recomputed repeatedly.
 func checkBalance[T constraints.Ordered](node *bstNode[T]) (height int, balanced bool) {
 	if node == nil {
 		return 0, true

@@ -8,26 +8,27 @@ import (
 )
 
 func TestCountingSort(t *testing.T) {
-	t.Log("测试计数排序")
+	t.Log("test counting sort")
 	arr := []int{-10, -9, -8, -7, -6, -5, -4, -3, -2, -1, 0}
-	t.Logf("排序之前:%+v", arr)
+	t.Logf("before sort: %+v", arr)
 	CountingSort(arr)
-	t.Logf("排序之后:%+v", arr)
+	t.Logf("after sort: %+v", arr)
 	if !sort.IntsAreSorted(arr) {
 		t.Fatalf("counting sort failed: %+v", arr)
 	}
 }
 
-// 回归:仅 t.Log 烟测曾掩盖 MergeSort P0,此处对升序/降序/重复/边界全部断言。
+// Regression: a smoke test using only t.Log once masked the MergeSort P0 bug,
+// so here ascending/descending/duplicates/boundary are all asserted.
 func TestCountingSortCorrectness(t *testing.T) {
 	cases := [][]int{
-		{1, 2, 3, 4, 5},          // 升序
-		{5, 4, 3, 2, 1},          // 降序
-		{3, 1, 4, 1, 5, 9, 2, 6}, // 随机含重复
-		{2, 2, 2, 2},             // 全等
-		{1},                      // 单元素
-		{},                       // 空
-		{0, -5, 3, -1, 2},        // 含负数
+		{1, 2, 3, 4, 5},          // ascending
+		{5, 4, 3, 2, 1},          // descending
+		{3, 1, 4, 1, 5, 9, 2, 6}, // random with duplicates
+		{2, 2, 2, 2},             // all-equal
+		{1},                      // single element
+		{},                       // empty
+		{0, -5, 3, -1, 2},        // contains negatives
 	}
 	for _, in := range cases {
 		got := append([]int(nil), in...)
@@ -40,7 +41,8 @@ func TestCountingSortCorrectness(t *testing.T) {
 	}
 }
 
-// 回归:值域过大(max-min+1 溢出为 0)时旧实现 make([]int,0) 后 count[arr[i]-min] 越界 panic。
+// Regression: with an oversized value range (max-min+1 overflowing to 0) the old
+// implementation did make([]int,0) and then panicked on the out-of-bounds count[arr[i]-min].
 func TestCountingSortOverflowRange(t *testing.T) {
 	cases := [][]int{
 		{math.MinInt, math.MaxInt},
@@ -93,13 +95,14 @@ func TestCountingSortOverflowTypedRanges(t *testing.T) {
 }
 
 func TestCountingSortRangeThresholds(t *testing.T) {
-	// 边界分支选择：计数/退化两路径输出恒等，必须直接断言谓词方可捕获
-	// span >= maxCountingRange 若回归为 > 的 off-by-one 或阈值翻转。
+	// Boundary branch selection: the counting/fallback paths have identical output,
+	// so the predicate itself must be asserted directly to catch an off-by-one
+	// regression of span >= maxCountingRange to >, or a threshold flip.
 	if countingRangeFits(maxCountingRange-1) != true {
-		t.Fatalf("countingRangeFits(%d) = false, want true (计数最大跨度边界)", maxCountingRange-1)
+		t.Fatalf("countingRangeFits(%d) = false, want true (counting max span boundary)", maxCountingRange-1)
 	}
 	if countingRangeFits(maxCountingRange) != false {
-		t.Fatalf("countingRangeFits(%d) = true, want false (首次退化边界)", maxCountingRange)
+		t.Fatalf("countingRangeFits(%d) = true, want false (first fallback boundary)", maxCountingRange)
 	}
 
 	cases := [][]int{

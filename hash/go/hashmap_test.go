@@ -83,7 +83,7 @@ func TestHashMapDelete(t *testing.T) {
 	if m.Size() != 1 {
 		t.Fatalf("size = %d, want 1", m.Size())
 	}
-	// 删除后其余键仍可读
+	// Remaining keys are still readable after the delete
 	if v, _ := m.Get("y"); v != 20 {
 		t.Fatalf("get y = %v, want 20", v)
 	}
@@ -98,13 +98,13 @@ func TestHashMapResize(t *testing.T) {
 	if m.Size() != n {
 		t.Fatalf("size = %d, want %d", m.Size(), n)
 	}
-	// 扩容后全部可读且值正确
+	// After the resize, everything is readable with correct values
 	for i := 0; i < n; i++ {
 		if v, ok := m.Get(keys[i]); !ok || v != i {
 			t.Fatalf("get %q = %v,%v want %d,true", keys[i], v, ok, i)
 		}
 	}
-	// 抽样删除一半,再验证剩余
+	// Delete every other key, then verify the rest
 	for i := 0; i < n; i += 2 {
 		if _, ok := m.Delete(keys[i]); !ok {
 			t.Fatalf("delete %q should exist", keys[i])
@@ -120,7 +120,7 @@ func TestHashMapResize(t *testing.T) {
 	}
 }
 
-// 500 个互异键,覆盖扩容路径
+// 500 distinct keys, covering the resize path
 var keys = buildKeys()
 
 func buildKeys() []string {

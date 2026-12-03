@@ -47,7 +47,7 @@ func TestBSTInsertSearch(t *testing.T) {
 			t.Fatalf("search %d should be false", v)
 		}
 	}
-	// 重复插入
+	// Duplicate insert
 	if b.Insert(5) {
 		t.Fatal("duplicate insert should return false")
 	}
@@ -92,7 +92,7 @@ func TestBSTRemove(t *testing.T) {
 		t.Fatalf("size = %d, want 7", b.Size())
 	}
 
-	// 删叶子节点 1
+	// Delete leaf node 1
 	if !b.Remove(1) {
 		t.Fatal("remove leaf should return true")
 	}
@@ -100,8 +100,8 @@ func TestBSTRemove(t *testing.T) {
 		t.Fatal("1 should be gone")
 	}
 
-	// 删单子节点场景:插入 0 使其成为(原 1 位置附近)叶子,再删 4(叶子),构造单子节点:删 3 后 4 已在——直接构造:5,3,8 中删 3 前 3 有子节点 4
-	// 4 是叶子;给 3 挂一个单子节点:插 2 后 3 的左子为 2,删 3(单子节点:2)
+	// Single-child case: insert 0 so it becomes a leaf (near where 1 used to be), then remove 4 (leaf) to set up a single-child node: after removing 3, 4 is already present — build it directly: in 5,3,8, before removing 3, node 3 has child 4
+	// 4 is a leaf; give 3 a single child: after inserting 2, 3's left child is 2, then remove 3 (single child: 2)
 	if !b.Insert(2) {
 		t.Fatal("insert 2 should succeed")
 	}
@@ -112,7 +112,7 @@ func TestBSTRemove(t *testing.T) {
 		t.Fatal("3 should be gone")
 	}
 
-	// 删双子节点:根 5(左子树含 2,4,右子树含 7,8,9)
+	// Delete a node with two children: root 5 (left subtree holds 2, 4; right subtree holds 7, 8, 9)
 	if !b.Remove(5) {
 		t.Fatal("remove root(two children) should return true")
 	}
@@ -124,7 +124,7 @@ func TestBSTRemove(t *testing.T) {
 		t.Fatalf("size = %d, want 5", b.Size())
 	}
 
-	// 全部删空
+	// Remove everything
 	for _, v := range []int{2, 4, 7, 8, 9} {
 		if !b.Remove(v) {
 			t.Fatalf("remove %d should return true", v)
@@ -139,7 +139,7 @@ func TestBSTRemove(t *testing.T) {
 }
 
 func TestBSTRemoveRootVariants(t *testing.T) {
-	// 单节点树删根
+	// Remove the root of a single-node tree
 	b := NewBST[int]()
 	b.Insert(42)
 	if !b.Remove(42) {
@@ -149,7 +149,7 @@ func TestBSTRemoveRootVariants(t *testing.T) {
 		t.Fatal("tree should be empty")
 	}
 
-	// 只有右子树的根
+	// A root with only a right subtree
 	c := NewBST[int]()
 	c.Insert(2)
 	c.Insert(1)
@@ -180,7 +180,7 @@ func TestBSTHeight(t *testing.T) {
 		t.Fatalf("height = %d, want 3", b.Height())
 	}
 
-	// 退化成链:1-2-3-4
+	// Degenerates into a chain: 1-2-3-4
 	c := NewBST[int]()
 	for _, v := range []int{1, 2, 3, 4} {
 		c.Insert(v)
@@ -189,7 +189,7 @@ func TestBSTHeight(t *testing.T) {
 		t.Fatalf("height of chain = %d, want 4", c.Height())
 	}
 
-	// 删空后高度归零
+	// Height drops back to zero after emptying
 	for _, v := range []int{5, 3, 8, 1, 4, 7, 9} {
 		b.Remove(v)
 	}
@@ -199,7 +199,7 @@ func TestBSTHeight(t *testing.T) {
 }
 
 func TestBSTIsBalanced(t *testing.T) {
-	// 空树与单节点均平衡
+	// Both the empty tree and a single node are balanced
 	b := NewBST[int]()
 	if !b.IsBalanced() {
 		t.Fatal("empty tree should be balanced")
@@ -209,7 +209,7 @@ func TestBSTIsBalanced(t *testing.T) {
 		t.Fatal("single node tree should be balanced")
 	}
 
-	// 完全平衡树
+	// Fully balanced tree
 	for _, v := range []int{3, 8, 1, 4, 7, 9} {
 		b.Insert(v)
 	}
@@ -217,13 +217,13 @@ func TestBSTIsBalanced(t *testing.T) {
 		t.Fatal("complete tree should be balanced")
 	}
 
-	// 一侧加深一层仍平衡(高度差 1)
+	// One side one level deeper is still balanced (height difference 1)
 	b.Insert(0)
 	if !b.IsBalanced() {
 		t.Fatal("tree with height diff 1 should be balanced")
 	}
 
-	// 退化成链必不平衡
+	// A chain tree is never balanced
 	c := NewBST[int]()
 	for _, v := range []int{1, 2, 3} {
 		c.Insert(v)
