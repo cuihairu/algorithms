@@ -10,7 +10,7 @@
 
 - [x] AUDIT-P2-2 [P2] README 双语测试计数表过时(62 声称 vs 77 实测,5/9 行错) — 已修 `5e21945`：README.md 与 README.zh.md 表 array/sorts/linkedlist/queue/graph 行修正为实测 6/20/12/7/10（其余 4 行本就正确），sorts 计 20 含 AUDIT-P2-1 新增 3 个全值域/大跨度/阈值用例；`grep -c '^func Test'` 全仓合计 80 与双表一致；同时修正 todo「已完成」段 5 处过时计数与 docs/notes+docs/zh/notes 全部 13 个计数/枚举行（array 4→6、sorts 7→20、linkedlist 11→12、queue 6→7、graph 9→10，graph 补自环用例、tree zh 补高度平衡枚举）；pnpm run docs:build 成功（9.61s）
 
-- [ ] AUDIT-P3-1 [P3] `QuickSort` 末元素 Lomuto,无随机化/三取样
+- [x] AUDIT-P3-1 [P3] `QuickSort` 末元素 Lomuto,无随机化/三取样 — 已修 `269c2c3`（与 AUDIT-P3-5 合并一单，均纯文档类）：docs/notes/sorts.md 与 docs/zh/notes/sorts.md 在总表下新增「Quick sort worst case」条目，声明 partition 固定取末元素为基准（Lomuto）、无随机化与三取样、已排序/全等输入退化为 O(n²) 时间与 O(n) 递归深度；实现按教学仓口径不改算法
 
 - [ ] AUDIT-P3-2 [P3] `LinkedList.Contains` 用 `==` 比较 `any`,动态类型不可比较时 panic
 
@@ -18,7 +18,7 @@
 
 - [ ] AUDIT-P3-4 [P3] `Array.Pop`/`ArrayStack.Pop` 弹出后不清尾部槽位
 
-- [ ] AUDIT-P3-5 [P3] `docs/notes/sorts.md:19-27` 稳定性列对纯整数排序不可观测,且 Bucket 行(stable)与自身注释(桶内快排,unstable)矛盾
+- [x] AUDIT-P3-5 [P3] `docs/notes/sorts.md:19-27` 稳定性列对纯整数排序不可观测,且 Bucket 行(stable)与自身注释(桶内快排,unstable)矛盾 — 已修 `269c2c3`（与 AUDIT-P3-1 合并一单）：Bucket 行 stable→unstable（桶内为快排）；总表下新增「稳定性是理论性质」说明，声明全部排序接收整数元素、相等元素不可区分、稳定性无法从输出观测，该列记录各算法通常保证；docs build 成功（5.97s）
 
 > 验收口径：各模块 `go test ./...` 全绿；docs 站 `pnpm run docs:build` 成功；README/docs 与源码一致（见 docs/审计-文档一致性.md）。
 
