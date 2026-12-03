@@ -120,6 +120,25 @@ func TestLinkedListContains(t *testing.T) {
 	}
 }
 
+func TestLinkedListContainsUncomparable(t *testing.T) {
+	// a slice has no comparable dynamic type; == on any would panic
+	l := newList(1, []int{1}, 2, 3)
+	if l.Contains([]int{1}) {
+		t.Fatal("Contains must not match uncomparable dynamic types")
+	}
+	if !l.Contains(2) {
+		t.Fatal("Contains should still match comparable elements")
+	}
+	// nil is an invalid reflect value; it must not panic either
+	l2 := newList(1, nil, 2)
+	if !l2.Contains(nil) {
+		t.Fatal("Contains(nil) should match a stored nil")
+	}
+	if l2.Contains([]int{1}) {
+		t.Fatal("Contains must not match uncomparable dynamic types")
+	}
+}
+
 func TestLinkedListInsert(t *testing.T) {
 	l := newList(1, 3)
 	if err := l.Insert(2, 2); err != nil { // [1,2,3]

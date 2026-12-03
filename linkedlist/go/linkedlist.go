@@ -3,12 +3,27 @@ package linkedlist
 import (
 	"errors"
 	"fmt"
+	"reflect"
 	"strings"
 	"sync"
 )
 
 // ErrIndexOutOfRange indicates an out-of-range index on insert/delete
 var ErrIndexOutOfRange = errors.New("index out of range")
+
+// containsMatch reports whether a equals b. Interface == panics on uncomparable
+// dynamic types (slices, maps, functions), so either side uncomparable counts as a
+// miss instead of aborting the program. reflect.ValueOf panics on nil input, so
+// nil operands are resolved first.
+func containsMatch(a, b any) bool {
+	if a == nil || b == nil {
+		return a == nil && b == nil
+	}
+	if !reflect.ValueOf(a).Type().Comparable() || !reflect.ValueOf(b).Type().Comparable() {
+		return false
+	}
+	return a == b
+}
 
 type ListNode struct {
 	next    *ListNode
@@ -153,7 +168,8 @@ func (this *LinkedList) RemoveLast() any {
 	return ret
 }
 
-// Contains reports whether the list holds the element
+// Contains reports whether the list holds the element. Elements whose dynamic
+// type is uncomparable (slices, maps, functions) never match and do not panic.
 func (this *LinkedList) Contains(element any) bool {
 	this.RLock()
 	defer this.RUnlock()
@@ -162,7 +178,7 @@ func (this *LinkedList) Contains(element any) bool {
 	}
 	next := this.head.next
 	for next != nil {
-		if next.element == element {
+		if containsMatch(next.element, element) {
 			return true
 		}
 		next = next.next
