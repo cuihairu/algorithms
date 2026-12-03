@@ -16,7 +16,7 @@
 
 - [x] AUDIT-P3-3 [P3] 错误契约不一致 — 已修 `e805bc5`：`DeleteByIndex`/`DeleteByBottomIndex` 由 `func(...) ` 改 `func(...) error`，合法区间 `[1,size]`，`index<=0`、空表、越界三类路径一律返回 `ErrIndexOutOfRange`（与 `Insert` 同契约）；两个既有测试改用 error 返回值断言，新增 TestLinkedListDeleteErrors 覆盖空表双向/负下标/index=0 且不改链表；9 模块 go test 全绿、linkedlist -race 14 测试全绿、gosec Issues:0；docs/notes/linkedlist.md 与 docs/zh/notes/linkedlist.md（两个删除方法行 + 新增「错误契约」历史坑位 + 计数 13→14）、README 双语计数 13→14
 
-- [ ] AUDIT-P3-4 [P3] `Array.Pop`/`ArrayStack.Pop` 弹出后不清尾部槽位
+- [x] AUDIT-P3-4 [P3] `Array.Pop`/`ArrayStack.Pop` 弹出后不清尾部槽位 — 已修 `582dfbd`：`Array.Pop`（array/go/array.go，左移搬运后 `a.data[a.len] = 零值`）与 `ArrayStack.Pop`（stack/go/array.go，`this.data[this.top] = nil` 后 `top--`）均清腾出的尾部槽位，底层切片不再滞留被弹出元素的引用（与同仓 ArrayQueue 压实同口径的卫生问题）；新增 TestPopClearsVacatedSlot（存 `*int` 的 Array，Pop(0) 后 `a.data[1]==nil` 且 `a.data[0]==&y` 证明左移仍正确）与 TestArrayStackPopClearsSlot（`Push(&x)` 两次后 Pop，`s.data[s.Size()]==nil`）；9 模块 go test 全绿、linkedlist/array/stack -race 全绿、gofmt 0 报告、array/stack gosec Issues:0、GOARCH=386 全绿、全仓 *.go 中文 0 命中；docs/notes/array.md + stack.md 与中文镜像（新增历史坑位条目 + Pop 行说明 + 计数 6→7）、README 双语计数 6→7（array/stack）
 
 - [x] AUDIT-P3-5 [P3] `docs/notes/sorts.md:19-27` 稳定性列对纯整数排序不可观测,且 Bucket 行(stable)与自身注释(桶内快排,unstable)矛盾 — 已修 `269c2c3`（与 AUDIT-P3-1 合并一单）：Bucket 行 stable→unstable（桶内为快排）；总表下新增「稳定性是理论性质」说明，声明全部排序接收整数元素、相等元素不可区分、稳定性无法从输出观测，该列记录各算法通常保证；docs build 成功（5.97s）
 
@@ -24,9 +24,9 @@
 
 ## 已完成
 
-- [x] array 泛型数组封装（越界检查），6 测试，证据 ede7480
+- [x] array 泛型数组封装（越界检查），7 测试，证据 ede7480
 - [x] sorts 冒泡/插入/选择/归并/快排/计数/桶 7 种排序，20 测试，证据 1df32b9
-- [x] stack 接口 + 数组栈/链表栈，6 测试，证据 040b66c
+- [x] stack 接口 + 数组栈/链表栈，7 测试，证据 040b66c
 - [x] linkedlist 头哨兵单链表 + 读写锁 + 快慢指针，14 测试（含 -race），证据 f7a6b7a
 - [x] queue 接口 + 数组队列（头游标）/链表队列，7 测试，证据 c231579
 - [x] tree 泛型 BST（插入/查/删/最值/中序/高度/平衡），8 测试，证据 1eb38b0
