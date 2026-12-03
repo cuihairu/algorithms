@@ -1,5 +1,25 @@
 # algorithms 需求台账
 
+## 对抗审查发现(2026-12-03)
+
+> 2026-12-03 外部对抗审查(只读,结论:需返工)。逐条带 file:line 证据;报告在旗舰 scratch `audit-reports/algorithms.md`。
+
+- [ ] AUDIT-P1-Lang [P1] 铁律违规:非英文注释(见 ① 清单)(33/36 个 Go 文件,234 行中文注释)
+
+- [ ] AUDIT-P2-1 [P2] `BucketSort` 全值域整数输入触发除零 panic(仓外独立实证)
+
+- [ ] AUDIT-P2-2 [P2] README 双语测试计数表过时(62 声称 vs 77 实测,5/9 行错)
+
+- [ ] AUDIT-P3-1 [P3] `QuickSort` 末元素 Lomuto,无随机化/三取样
+
+- [ ] AUDIT-P3-2 [P3] `LinkedList.Contains` 用 `==` 比较 `any`,动态类型不可比较时 panic
+
+- [ ] AUDIT-P3-3 [P3] 错误契约不一致
+
+- [ ] AUDIT-P3-4 [P3] `Array.Pop`/`ArrayStack.Pop` 弹出后不清尾部槽位
+
+- [ ] AUDIT-P3-5 [P3] `docs/notes/sorts.md:19-27` 稳定性列对纯整数排序不可观测,且 Bucket 行(stable)与自身注释(桶内快排,unstable)矛盾
+
 > 验收口径：各模块 `go test ./...` 全绿；docs 站 `pnpm run docs:build` 成功；README/docs 与源码一致（见 docs/审计-文档一致性.md）。
 
 ## 已完成
