@@ -245,36 +245,39 @@ func (this *LinkedList) Size() int {
 	return num
 }
 
-// DeleteByIndex deletes the node at the given index
-func (this *LinkedList) DeleteByIndex(index int) {
+// DeleteByIndex deletes the node at the given index; valid range is [1, size];
+// out of range (index <= 0 or index > size) returns ErrIndexOutOfRange
+func (this *LinkedList) DeleteByIndex(index int) error {
 	this.Lock()
 	defer this.Unlock()
 	if index <= 0 || this.isEmpty() {
-		return
+		return ErrIndexOutOfRange
 	}
 	pre := this.head
 	for i := 1; i < index && pre.next != nil; i++ {
 		pre = pre.next
 	}
 	if pre.next == nil {
-		return
+		return ErrIndexOutOfRange
 	}
 	pre.next = pre.next.next
+	return nil
 }
 
-// DeleteByBottomIndex deletes the Nth node from the end
-func (this *LinkedList) DeleteByBottomIndex(index int) {
+// DeleteByBottomIndex deletes the Nth node from the end; valid range is [1, size];
+// out of range (index <= 0 or index > size) returns ErrIndexOutOfRange
+func (this *LinkedList) DeleteByBottomIndex(index int) error {
 	this.Lock()
 	defer this.Unlock()
 	if index <= 0 || this.isEmpty() {
-		return
+		return ErrIndexOutOfRange
 	}
 	fast := this.head
 	for i := 1; i <= index && fast != nil; i++ {
 		fast = fast.next
 	}
 	if fast == nil {
-		return
+		return ErrIndexOutOfRange
 	}
 	slow := this.head
 	for fast.next != nil {
@@ -282,6 +285,7 @@ func (this *LinkedList) DeleteByBottomIndex(index int) {
 		fast = fast.next
 	}
 	slow.next = slow.next.next
+	return nil
 }
 
 // FindMiddleNode returns the middle node

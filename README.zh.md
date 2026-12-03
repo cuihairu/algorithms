@@ -15,7 +15,7 @@
 | array | `array/go` | 泛型数组封装 + 越界检查 | 6 |
 | sorts | `sorts/go` | 冒泡/插入/选择/归并/快排/计数/桶排序 | 20 |
 | stack | `stack/go` | `Stack` 接口 + 数组栈 / 链表栈 | 6 |
-| linkedlist | `linkedlist/go` | 头哨兵单链表 + 读写锁 + 快慢指针 | 13 |
+| linkedlist | `linkedlist/go` | 头哨兵单链表 + 读写锁 + 快慢指针 | 14 |
 | queue | `queue/go` | `Queue` 接口 + 数组队列（头游标）/ 链表队列 | 7 |
 | tree | `tree/go` | 泛型 BST（插入/查/删/最值/中序/高度/平衡） | 8 |
 | heap | `heap/go` | 泛型最小堆（上浮/下沉/O(n) 建堆） | 6 |

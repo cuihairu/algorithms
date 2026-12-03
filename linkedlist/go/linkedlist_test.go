@@ -250,23 +250,33 @@ func TestLinkedListHasCycle(t *testing.T) {
 
 func TestLinkedListDeleteByIndex(t *testing.T) {
 	l := newList(1, 2, 3)
-	l.DeleteByIndex(2) // [1,3]
+	if err := l.DeleteByIndex(2); err != nil { // [1,3]
+		t.Fatalf("DeleteByIndex(2) returned error: %v", err)
+	}
 	if !sameSeq(elements(l), 1, 3) {
 		t.Fatalf("elements = %v, want [1 3]", elements(l))
 	}
-	l.DeleteByIndex(0) // index<=0: no-op
+	if err := l.DeleteByIndex(0); err != ErrIndexOutOfRange { // index<=0
+		t.Fatalf("DeleteByIndex(0) err = %v, want ErrIndexOutOfRange", err)
+	}
 	if l.Size() != 2 {
 		t.Fatalf("size after DeleteByIndex(0) = %d, want 2", l.Size())
 	}
-	l.DeleteByIndex(9) // out of range: no-op
+	if err := l.DeleteByIndex(9); err != ErrIndexOutOfRange { // out of range
+		t.Fatalf("DeleteByIndex(9) err = %v, want ErrIndexOutOfRange", err)
+	}
 	if l.Size() != 2 {
 		t.Fatalf("size after out-of-range delete = %d, want 2", l.Size())
 	}
-	l.DeleteByIndex(1) // [3]
+	if err := l.DeleteByIndex(1); err != nil { // [3]
+		t.Fatalf("DeleteByIndex(1) returned error: %v", err)
+	}
 	if !sameSeq(elements(l), 3) {
 		t.Fatalf("elements = %v, want [3]", elements(l))
 	}
-	l.DeleteByIndex(1) // []
+	if err := l.DeleteByIndex(1); err != nil { // []
+		t.Fatalf("DeleteByIndex(1) returned error: %v", err)
+	}
 	if !l.IsEmpty() {
 		t.Fatal("list should be empty")
 	}
@@ -274,17 +284,43 @@ func TestLinkedListDeleteByIndex(t *testing.T) {
 
 func TestLinkedListDeleteByBottomIndex(t *testing.T) {
 	l := newList(1, 2, 3)
-	l.DeleteByBottomIndex(1) // delete the 1st from the end (3) -> [1,2]
+	if err := l.DeleteByBottomIndex(1); err != nil { // delete the 1st from the end (3) -> [1,2]
+		t.Fatalf("DeleteByBottomIndex(1) returned error: %v", err)
+	}
 	if !sameSeq(elements(l), 1, 2) {
 		t.Fatalf("elements = %v, want [1 2]", elements(l))
 	}
-	l.DeleteByBottomIndex(2) // delete the 2nd from the end (1) -> [2]
+	if err := l.DeleteByBottomIndex(2); err != nil { // delete the 2nd from the end (1) -> [2]
+		t.Fatalf("DeleteByBottomIndex(2) returned error: %v", err)
+	}
 	if !sameSeq(elements(l), 2) {
 		t.Fatalf("elements = %v, want [2]", elements(l))
 	}
-	l.DeleteByBottomIndex(5) // out of range: no-op
+	if err := l.DeleteByBottomIndex(5); err != ErrIndexOutOfRange { // out of range
+		t.Fatalf("DeleteByBottomIndex(5) err = %v, want ErrIndexOutOfRange", err)
+	}
 	if l.Size() != 1 {
 		t.Fatalf("size after out-of-range delete = %d, want 1", l.Size())
+	}
+}
+
+func TestLinkedListDeleteErrors(t *testing.T) {
+	// the delete contract mirrors Insert: every out-of-range index reports ErrIndexOutOfRange
+	if err := NewLinkedList().DeleteByIndex(1); err != ErrIndexOutOfRange {
+		t.Fatalf("DeleteByIndex on empty err = %v, want ErrIndexOutOfRange", err)
+	}
+	if err := NewLinkedList().DeleteByBottomIndex(1); err != ErrIndexOutOfRange {
+		t.Fatalf("DeleteByBottomIndex on empty err = %v, want ErrIndexOutOfRange", err)
+	}
+	l := newList(1, 2)
+	if err := l.DeleteByIndex(-1); err != ErrIndexOutOfRange {
+		t.Fatalf("negative index err = %v, want ErrIndexOutOfRange", err)
+	}
+	if err := l.DeleteByBottomIndex(0); err != ErrIndexOutOfRange {
+		t.Fatalf("index 0 err = %v, want ErrIndexOutOfRange", err)
+	}
+	if l.Size() != 2 {
+		t.Fatalf("size = %d, want 2", l.Size())
 	}
 }
 
