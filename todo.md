@@ -6,7 +6,7 @@
 
 - [x] AUDIT-P1-Lang [P1] 铁律违规:非英文注释(见 ① 清单)(33/36 个 Go 文件,234 行中文注释) — 已修 `4f99d8e`：33 个文件全部英文化（含包级 godoc、#nosec 说明、注释掉的历史代码旁注释、测试日志字符串）；`grep -P '[\x{4e00}-\x{9fff}]' --include='*.go'` 全仓 0 命中；9 模块 go test/vet/gofmt/GOARCH=386 全绿，linkedlist -race 绿
 
-- [ ] AUDIT-P2-1 [P2] `BucketSort` 全值域整数输入触发除零 panic(仓外独立实证)
+- [x] AUDIT-P2-1 [P2] `BucketSort` 全值域整数输入触发除零 panic(仓外独立实证) — 已修 `19211cd`：修复前仓外独立复现程序（replace 引入 sorts）`int64{MaxInt64,0,MinInt64}` → `panic: runtime error: integer divide by zero`；修复后同一程序输出 `[-9223372036854775808 0 9223372036854775807]`、`int8{127,0,-128}` → `[-128 0 127]`。修法与 counting 同构：`maxBucketRange`(1<<20) + `bucketRangeFits` 谓词 + `uint64` 跨度（不随 T 回绕），超阈值退化 `sort.SliceStable`；新增 TestBucketSortFullRange（int64/int8/uint/int 全值域）、TestBucketSortLargeSpan（uint{0,1<<31} 等未回绕大值域）、TestBucketSortRangeThresholds（跨度阈值边界 + 谓词断言）。sorts go test/-race/vet/GOFMT/GOARCH=386 全绿，gosec Issues:1（counting.go:48 存量 G115，HEAD `dadef34` 基线即存在，非本单引入）；docs/notes/sorts.md 与 docs/zh/notes/sorts.md 历史坑位已补全值域条目；测试计数表同步归 AUDIT-P2-2
 
 - [ ] AUDIT-P2-2 [P2] README 双语测试计数表过时(62 声称 vs 77 实测,5/9 行错)
 
