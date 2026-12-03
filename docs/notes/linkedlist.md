@@ -12,7 +12,7 @@ icon: link
 ## Location
 
 - Source: `linkedlist/go/linkedlist.go`
-- Tests: `linkedlist/go/linkedlist_test.go` (11 test functions)
+- Tests: `linkedlist/go/linkedlist_test.go` (12 test functions)
 
 ## Interface
 
@@ -46,4 +46,4 @@ Constructor: `NewLinkedList()` (a list with a head sentinel node).
 cd linkedlist/go && go test -race ./...
 ```
 
-All 11 tests pass (including a hand-built cyclic list and even-length middle lookup).
+All 12 tests pass (including a hand-built cyclic list and even-length middle lookup).

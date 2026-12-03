@@ -50,4 +50,4 @@ Both implementations return `nil` for `Dequeue`/`Front` on an empty queue, no pa
 cd queue/go && go test ./...
 ```
 
-All 6 tests pass (empty queue / FIFO order / Flush reuse × two implementations).
+All 7 tests pass (empty queue / FIFO order / Flush reuse × two implementations).

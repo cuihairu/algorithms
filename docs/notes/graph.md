@@ -50,4 +50,4 @@ func (this *Graph) ShortestPath(from, to string) []string // shortest path, edge
 cd graph/go && go test ./...
 ```
 
-All 9 tests pass (empty graph / vertex & edge counts / directed BFS / undirected symmetry / disconnected components unreachable / cycle terminates / shortest path / direct edge wins / undirected shortest path).
+All 10 tests pass (empty graph / vertex & edge counts / directed BFS / undirected symmetry / undirected self-loop recorded once / disconnected components unreachable / cycle terminates / shortest path / direct edge wins / undirected shortest path).

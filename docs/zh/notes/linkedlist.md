@@ -12,7 +12,7 @@ icon: link
 ## 实现位置
 
 - 源码：`linkedlist/go/linkedlist.go`
-- 测试：`linkedlist/go/linkedlist_test.go`（11 个测试函数）
+- 测试：`linkedlist/go/linkedlist_test.go`（12 个测试函数）
 
 ## 接口
 
@@ -46,4 +46,4 @@ icon: link
 cd linkedlist/go && go test -race ./...
 ```
 
-当前 11 个测试全部通过（含手工构造的带环链表与偶数长度取中点用例）。
+当前 12 个测试全部通过（含手工构造的带环链表与偶数长度取中点用例）。

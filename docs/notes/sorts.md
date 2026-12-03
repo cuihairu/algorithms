@@ -38,4 +38,4 @@ icon: order
 cd sorts/go && go test ./...
 ```
 
-All 7 tests pass (including all-negative and sparse input cases).
+All 20 tests pass (including all-negative, sparse, full-range and threshold cases).

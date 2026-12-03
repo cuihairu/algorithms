@@ -12,7 +12,7 @@ icon: config
 ## Location
 
 - Source: `array/go/array.go`
-- Tests: `array/go/array_test.go` (4 test functions)
+- Tests: `array/go/array_test.go` (6 test functions)
 
 ## Interface
 
@@ -47,4 +47,4 @@ v, err := a.Pop(0) // v == 1
 cd array/go && go test ./...
 ```
 
-All 4 tests pass.
+All 6 tests pass.

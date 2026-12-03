@@ -50,4 +50,4 @@ type Queue interface {
 cd queue/go && go test ./...
 ```
 
-当前 6 个测试全部通过（空队 / FIFO 序 / Flush 复用 × 两种实现）。
+当前 7 个测试全部通过（空队 / FIFO 序 / Flush 复用 × 两种实现）。

@@ -12,15 +12,15 @@ Data structures and algorithms implemented in Go, split into independent Go modu
 
 | Module | Package path | Contents | Tests |
 | --- | --- | --- | --- |
-| array | `array/go` | generic array wrapper with bounds checks | 4 |
-| sorts | `sorts/go` | bubble / insertion / selection / merge / quick / counting / bucket sort | 7 |
+| array | `array/go` | generic array wrapper with bounds checks | 6 |
+| sorts | `sorts/go` | bubble / insertion / selection / merge / quick / counting / bucket sort | 20 |
 | stack | `stack/go` | `Stack` interface + array stack / linked list stack | 6 |
-| linkedlist | `linkedlist/go` | singly linked list with head sentinel + RWLock + fast/slow pointers | 11 |
-| queue | `queue/go` | `Queue` interface + array queue (head cursor) / linked list queue | 6 |
+| linkedlist | `linkedlist/go` | singly linked list with head sentinel + RWLock + fast/slow pointers | 12 |
+| queue | `queue/go` | `Queue` interface + array queue (head cursor) / linked list queue | 7 |
 | tree | `tree/go` | generic BST (insert / search / remove / min / max / in-order / height / balance) | 8 |
 | heap | `heap/go` | generic min-heap (sift-up / sift-down / O(n) heapify) | 6 |
 | hash | `hash/go` (module `hashmap`) | chaining hash map with FNV-1a + load-factor doubling resize | 5 |
-| graph | `graph/go` | adjacency-list directed/undirected graph + BFS / DFS / shortest path | 9 |
+| graph | `graph/go` | adjacency-list directed/undirected graph + BFS / DFS / shortest path | 10 |
 
 ## Layout
 

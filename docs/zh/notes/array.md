@@ -12,7 +12,7 @@ icon: config
 ## 实现位置
 
 - 源码：`array/go/array.go`
-- 测试：`array/go/array_test.go`（4 个测试函数）
+- 测试：`array/go/array_test.go`（6 个测试函数）
 
 ## 接口
 
@@ -47,4 +47,4 @@ v, err := a.Pop(0) // v == 1
 cd array/go && go test ./...
 ```
 
-当前 4 个测试全部通过。
+当前 6 个测试全部通过。

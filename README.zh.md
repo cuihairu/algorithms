@@ -12,15 +12,15 @@
 
 | 模块 | 包路径 | 内容 | 测试数 |
 | --- | --- | --- | --- |
-| array | `array/go` | 泛型数组封装 + 越界检查 | 4 |
-| sorts | `sorts/go` | 冒泡/插入/选择/归并/快排/计数/桶排序 | 7 |
+| array | `array/go` | 泛型数组封装 + 越界检查 | 6 |
+| sorts | `sorts/go` | 冒泡/插入/选择/归并/快排/计数/桶排序 | 20 |
 | stack | `stack/go` | `Stack` 接口 + 数组栈 / 链表栈 | 6 |
-| linkedlist | `linkedlist/go` | 头哨兵单链表 + 读写锁 + 快慢指针 | 11 |
-| queue | `queue/go` | `Queue` 接口 + 数组队列（头游标）/ 链表队列 | 6 |
+| linkedlist | `linkedlist/go` | 头哨兵单链表 + 读写锁 + 快慢指针 | 12 |
+| queue | `queue/go` | `Queue` 接口 + 数组队列（头游标）/ 链表队列 | 7 |
 | tree | `tree/go` | 泛型 BST（插入/查/删/最值/中序/高度/平衡） | 8 |
 | heap | `heap/go` | 泛型最小堆（上浮/下沉/O(n) 建堆） | 6 |
 | hash | `hash/go`（模块名 `hashmap`） | 链地址哈希表 + FNV-1a + 负载因子倍增扩容 | 5 |
-| graph | `graph/go` | 邻接表有向/无向图 + BFS/DFS/最短路 | 9 |
+| graph | `graph/go` | 邻接表有向/无向图 + BFS/DFS/最短路 | 10 |
 
 ## 目录结构
 
