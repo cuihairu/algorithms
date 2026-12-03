@@ -14,7 +14,7 @@
 
 - [x] AUDIT-P3-2 [P3] `LinkedList.Contains` 用 `==` 比较 `any`,动态类型不可比较时 panic — 已修 `7e4c324`：修复前临时 worktree 基线（HEAD+新测试）复现 `panic: runtime error: comparing uncomparable type []int`；修复后同一测试通过。修法：新增 `containsMatch` 安全匹配（先解 nil，任一侧动态类型不可比较即报未命中，仅双侧可比较才 `==`），`Contains` 改经该谓词比较；新增 TestLinkedListContainsUncomparable（存 []int 的表 Contains([]int{1}) 为 false 且不 panic、可比元素仍命中、存 nil 表 Contains(nil) 命中）。linkedlist go test -race 13 测试全绿、vet/gofmt/gosec Issues:0、全仓 *.go 中文 0 命中；README 双语计数 12→13、docs/notes/linkedlist.md 与 docs/zh/notes/linkedlist.md（Contains 行 + 历史坑位条目 + 计数）同步；todo「已完成」段计数 12→13
 
-- [ ] AUDIT-P3-3 [P3] 错误契约不一致
+- [x] AUDIT-P3-3 [P3] 错误契约不一致 — 已修 `e805bc5`：`DeleteByIndex`/`DeleteByBottomIndex` 由 `func(...) ` 改 `func(...) error`，合法区间 `[1,size]`，`index<=0`、空表、越界三类路径一律返回 `ErrIndexOutOfRange`（与 `Insert` 同契约）；两个既有测试改用 error 返回值断言，新增 TestLinkedListDeleteErrors 覆盖空表双向/负下标/index=0 且不改链表；9 模块 go test 全绿、linkedlist -race 14 测试全绿、gosec Issues:0；docs/notes/linkedlist.md 与 docs/zh/notes/linkedlist.md（两个删除方法行 + 新增「错误契约」历史坑位 + 计数 13→14）、README 双语计数 13→14
 
 - [ ] AUDIT-P3-4 [P3] `Array.Pop`/`ArrayStack.Pop` 弹出后不清尾部槽位
 
@@ -27,7 +27,7 @@
 - [x] array 泛型数组封装（越界检查），6 测试，证据 ede7480
 - [x] sorts 冒泡/插入/选择/归并/快排/计数/桶 7 种排序，20 测试，证据 1df32b9
 - [x] stack 接口 + 数组栈/链表栈，6 测试，证据 040b66c
-- [x] linkedlist 头哨兵单链表 + 读写锁 + 快慢指针，13 测试（含 -race），证据 f7a6b7a
+- [x] linkedlist 头哨兵单链表 + 读写锁 + 快慢指针，14 测试（含 -race），证据 f7a6b7a
 - [x] queue 接口 + 数组队列（头游标）/链表队列，7 测试，证据 c231579
 - [x] tree 泛型 BST（插入/查/删/最值/中序/高度/平衡），8 测试，证据 1eb38b0
 - [x] heap 泛型最小堆（上浮/下沉/O(n) 建堆），6 测试，证据 a64bf41
