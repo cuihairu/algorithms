@@ -4,7 +4,7 @@
 
 > 2026-12-03 外部对抗审查(只读,结论:需返工)。逐条带 file:line 证据;报告在旗舰 scratch `audit-reports/algorithms.md`。
 
-- [ ] AUDIT-P1-Lang [P1] 铁律违规:非英文注释(见 ① 清单)(33/36 个 Go 文件,234 行中文注释)
+- [x] AUDIT-P1-Lang [P1] 铁律违规:非英文注释(见 ① 清单)(33/36 个 Go 文件,234 行中文注释) — 已修 `4f99d8e`：33 个文件全部英文化（含包级 godoc、#nosec 说明、注释掉的历史代码旁注释、测试日志字符串）；`grep -P '[\x{4e00}-\x{9fff}]' --include='*.go'` 全仓 0 命中；9 模块 go test/vet/gofmt/GOARCH=386 全绿，linkedlist -race 绿
 
 - [ ] AUDIT-P2-1 [P2] `BucketSort` 全值域整数输入触发除零 panic(仓外独立实证)
 
