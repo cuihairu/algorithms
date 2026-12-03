@@ -12,7 +12,7 @@ icon: config
 ## Location
 
 - Source: `array/go/array.go`
-- Tests: `array/go/array_test.go` (6 test functions)
+- Tests: `array/go/array_test.go` (7 test functions)
 
 ## Interface
 
@@ -28,7 +28,7 @@ type Array[T any] struct{ /* ... */ }
 | `Find(index uint) (T, error)` | read element at index, out of range returns error |
 | `Insert(index uint, v T) error` | insert at index |
 | `Append(v T) error` | append at tail |
-| `Pop(index uint) (T, error)` | remove and return element at index |
+| `Pop(index uint) (T, error)` | remove and return element at index; clears the vacated tail slot |
 | `Delete(index uint) error` | remove element at index |
 | `String() string` | print |
 
@@ -41,10 +41,14 @@ _ = a.Append(2)
 v, err := a.Pop(0) // v == 1
 ```
 
+## Historical pitfalls (fixed, regression cases live in tests)
+
+- **Pop slot hygiene**: the shift loop leaves the vacated tail slot holding the popped element, so pointer-typed elements kept being retained by the underlying slice on a long-lived array; `Pop` now writes the zero value into the vacated slot (`TestPopClearsVacatedSlot`).
+
 ## Test status
 
 ```bash
 cd array/go && go test ./...
 ```
 
-All 6 tests pass.
+All 7 tests pass.

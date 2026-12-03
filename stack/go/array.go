@@ -50,6 +50,9 @@ func (this *ArrayStack) Pop() any {
 		return nil
 	}
 	v := this.data[this.top]
+	// drop the vacated slot so the underlying slice stops holding a
+	// reference to the popped element
+	this.data[this.top] = nil
 	this.top--
 	return v
 }

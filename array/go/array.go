@@ -77,6 +77,10 @@ func (a *Array[T]) Pop(index uint) (T, error) {
 		a.data[i] = a.data[i+1]
 	}
 	a.len--
+	// drop the vacated tail slot so the underlying slice stops holding a
+	// reference to the popped element
+	var zero T
+	a.data[a.len] = zero
 	return v, nil
 }
 

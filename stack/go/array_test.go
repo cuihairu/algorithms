@@ -90,3 +90,21 @@ func TestArrayStackFlushReuse(t *testing.T) {
 		t.Fatalf("pop after flush+push = %v, want 7", v)
 	}
 }
+
+// Regression: Pop must clear the vacated slot so the underlying slice stops
+// holding a reference to pointer-typed elements.
+func TestArrayStackPopClearsSlot(t *testing.T) {
+	s := NewArrayStack()
+	x := 1
+	s.Push(&x)
+	s.Push(&x)
+	if v := s.Pop(); v != any(&x) {
+		t.Fatalf("pop = %v, want &x", v)
+	}
+	if got := s.data[s.Size()]; got != nil {
+		t.Fatalf("vacated slot holds %v, want nil", got)
+	}
+	if s.Size() != 1 {
+		t.Fatalf("size after pop = %d, want 1", s.Size())
+	}
+}

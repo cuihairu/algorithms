@@ -41,6 +41,7 @@ type Stack interface {
 ## 历史坑位（已修复，回归用例在测试里）
 
 - **ArrayStack**：`Pop` 原先不移动 top（等同 `Top`）；`Size` 用 `len(data)` 导致 `Flush` 后复用时逻辑大小失真；`String` 漏打栈顶元素。
+- **ArrayStack 槽位卫生**：`Pop` 后弹出元素仍滞留底层切片腾出槽位，长期使用的栈会保留指针类型元素；现弹出即清空该槽位（TestArrayStackPopClearsSlot 回归）。
 - 两个实现均加了编译期接口守卫：`var _ Stack = (*ArrayStack)(nil)`。
 
 ## 测试状态
@@ -49,4 +50,4 @@ type Stack interface {
 cd stack/go && go test ./...
 ```
 
-当前 6 个测试全部通过（空栈 / LIFO / Flush 复用 × 两种实现）。
+当前 7 个测试全部通过（空栈 / LIFO / Flush 复用 × 两种实现，外加 Pop 槽位清理回归）。

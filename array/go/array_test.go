@@ -111,3 +111,28 @@ func TestFullArrayOutOfRangeInsert(t *testing.T) {
 		t.Fatalf("full array in-range insert want FullArray, got %v", err)
 	}
 }
+
+// Regression: Pop must clear the vacated tail slot so the underlying slice
+// stops holding a reference to pointer-typed elements.
+func TestPopClearsVacatedSlot(t *testing.T) {
+	a := NewArray[*int](4)
+	x, y := 1, 2
+	if err := a.Append(&x); err != nil {
+		t.Fatalf("Append(&x) returned error: %v", err)
+	}
+	if err := a.Append(&y); err != nil {
+		t.Fatalf("Append(&y) returned error: %v", err)
+	}
+	if _, err := a.Pop(0); err != nil {
+		t.Fatalf("Pop(0) returned error: %v", err)
+	}
+	if a.Len() != 1 {
+		t.Fatalf("len = %d, want 1", a.Len())
+	}
+	if v := a.data[0]; v != &y {
+		t.Fatalf("data[0] = %v, want &y (shifted left)", v)
+	}
+	if got := a.data[1]; got != nil {
+		t.Fatalf("vacated tail slot holds %v, want nil", got)
+	}
+}

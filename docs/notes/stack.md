@@ -41,6 +41,7 @@ Both implementations return `nil` for `Pop`/`Top` on an empty stack, no panic.
 ## Historical pitfalls (fixed, regression cases live in tests)
 
 - **ArrayStack**: `Pop` originally did not move `top` (equivalent to `Top`); `Size` used `len(data)`, which distorted the logical size when reusing after `Flush`; `String` omitted the top element.
+- **ArrayStack slot hygiene**: `Pop` left the popped element in the vacated slot of the underlying slice, retaining pointer-typed elements on a long-lived stack; the slot is now cleared on pop (`TestArrayStackPopClearsSlot`).
 - Both implementations have compile-time interface guards: `var _ Stack = (*ArrayStack)(nil)`.
 
 ## Test status
@@ -49,4 +50,4 @@ Both implementations return `nil` for `Pop`/`Top` on an empty stack, no panic.
 cd stack/go && go test ./...
 ```
 
-All 6 tests pass (empty stack / LIFO / Flush reuse × two implementations).
+All 7 tests pass (empty stack / LIFO / Flush reuse × two implementations, plus a Pop slot-clearing regression).

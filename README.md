@@ -12,9 +12,9 @@ Data structures and algorithms implemented in Go, split into independent Go modu
 
 | Module | Package path | Contents | Tests |
 | --- | --- | --- | --- |
-| array | `array/go` | generic array wrapper with bounds checks | 6 |
+| array | `array/go` | generic array wrapper with bounds checks | 7 |
 | sorts | `sorts/go` | bubble / insertion / selection / merge / quick / counting / bucket sort | 20 |
-| stack | `stack/go` | `Stack` interface + array stack / linked list stack | 6 |
+| stack | `stack/go` | `Stack` interface + array stack / linked list stack | 7 |
 | linkedlist | `linkedlist/go` | singly linked list with head sentinel + RWLock + fast/slow pointers | 14 |
 | queue | `queue/go` | `Queue` interface + array queue (head cursor) / linked list queue | 7 |
 | tree | `tree/go` | generic BST (insert / search / remove / min / max / in-order / height / balance) | 8 |
